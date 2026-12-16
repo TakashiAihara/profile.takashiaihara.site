@@ -10,7 +10,7 @@ I run many Claude Code sessions in parallel and keep myself in the loop only whe
 
 ## The flow of one task
 
-A task starts from my request, goes through a plan, decisions and implementation by Claude Code, is reviewed by AI agents and then by me, and ends with a retrospective that feeds new rules and follow-up tasks back into the loop.
+A task starts from my request, goes through a plan, decisions and implementation by Claude Code, is reviewed by AI agents and merged by the session that wrote it, and ends with a retrospective that feeds new rules and follow-up tasks back into the loop.
 
 <pre class="mermaid">
 flowchart TD
@@ -28,11 +28,10 @@ flowchart TD
   work -.->|approval for irreversible actions| me
   work --> verify[Verify: tests must fail when the code is broken; observe the real effect]
   verify --> pr[Pull request]
-  pr --> review[Adversarial review by Claude Fable]
-  pr --> ext[External reviews: Antigravity, Copilot, Codex, CodeRabbit]
-  review --> myreview([Me, reviewing the PR])
-  ext --> myreview
-  myreview --> merge[Merge]
+  pr --> review[AI review by Devin SWE-2.1 Max]
+  pr --> ext[Review on GitHub: CodeRabbit]
+  review --> merge[Merge by the session]
+  ext --> merge
   merge --> retro[Retrospective]
   retro -->|proposals| fable[Proposal review by Claude Fable]
   fable -->|adopted: new rule / skill / tool| rules[(Rules repository)]
@@ -43,9 +42,9 @@ flowchart TD
   classDef claude fill:#fde2c4,stroke:#c2410c,color:#7c2d12
   classDef other fill:#dcfce7,stroke:#15803d,color:#14532d
   classDef store fill:#f3f4f6,stroke:#6b7280,color:#374151
-  class req,me,myreview human
-  class task,clone,plan,work,verify,queue,qa,pr,review,merge,retro,fable,cleanup claude
-  class ext other
+  class req,me human
+  class task,clone,plan,work,verify,queue,qa,pr,merge,retro,fable,cleanup claude
+  class review,ext other
   class rules store
 </pre>
 
@@ -196,8 +195,8 @@ sequenceDiagram
 
 ## Review and verification
 
-- Every pull request gets an adversarial review by a dedicated agent on Claude Fable playing the strictest human reviewer, plus independent reviews from other model families (Antigravity, GitHub Copilot, Codex and others) and CodeRabbit.
-- After the AI reviews are done, I review the pull request myself before it is merged.
+- Every pull request gets a review from Devin on SWE-2.1 Max, requested by the session that wrote it, and CodeRabbit reviews it on GitHub.
+- The session that wrote the pull request decides what to take from the reviews and merges it. I don't merge myself. I am pulled in only for decisions.
 - Tests are checked with negative controls: the implementation is deliberately broken to confirm the test actually fails.
 - When acceptance tests can be written first, implementation is delegated to a smaller model, while the main agent keeps the spec, the tests and the acceptance check.
 - "Done" means the effect was observed, not that the code ran.
