@@ -125,7 +125,7 @@ sequenceDiagram
   end
   CC->>GH: Pull request, AI review, merge
   CC->>FU: Report what the retrospective changed, close the session
-  Note over BR,CX: If the session has ended, the bridge asks ccx to resume it first
+  Note over BR,CX: If the session has ended,<br/>the bridge asks ccx<br/>to resume it first
 </pre>
 
 ### Crossing a boundary
