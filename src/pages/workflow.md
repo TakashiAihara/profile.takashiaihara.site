@@ -107,7 +107,8 @@ sequenceDiagram
   Me->>FU: Start a task from the web UI
   FU->>BR: Webhook
   BR->>CX: Start a session
-  CX->>CC: Start Claude Code, or Devin
+  CX->>CC: Start a Claude Code session
+  CX->>DV: Or start a Devin session
   CC->>FU: Attach the session to the task
   CC->>FU: Post to-dos and decisions as items
   DV->>FU: Post decisions as items
@@ -196,7 +197,7 @@ sequenceDiagram
 ## Review and verification
 
 - Every pull request gets a review from Devin on SWE-2.1 Max, requested by the session that wrote it, and CodeRabbit reviews it on GitHub.
-- The session that wrote the pull request decides what to take from the reviews and merges it. I don't merge myself. I am pulled in only for decisions.
+- The session that wrote the pull request decides what to take from the reviews and merges it. In my own repositories merging is delegated to that session, so it does not wait for my approval. I don't merge myself, and I am pulled in only for decisions.
 - Tests are checked with negative controls: the implementation is deliberately broken to confirm the test actually fails.
 - When acceptance tests can be written first, implementation is delegated to a smaller model, while the main agent keeps the spec, the tests and the acceptance check.
 - "Done" means the effect was observed, not that the code ran.
