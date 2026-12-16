@@ -3,7 +3,7 @@ layout: ../layouts/BlogPost.astro
 title: How I Develop
 description: TakashiAihara's development workflow with parallel AI coding agents
 pubDate: 2026-10-15
-updatedDate: 2026-10-21
+updatedDate: 2026-12-17
 ---
 
 I run many Claude Code sessions in parallel and keep myself in the loop only where a human decision matters. Most of the workflow below is backed by tools I built and publish on GitHub.
@@ -50,6 +50,112 @@ flowchart TD
 </pre>
 
 <p><span style="background:#dbeafe;border:1px solid #1d4ed8;padding:0 0.4em;color:#17232d">blue</span> is me, <span style="background:#fde2c4;border:1px solid #c2410c;padding:0 0.4em;color:#17232d">orange</span> is Claude Code, its subagents and what they produce, <span style="background:#dcfce7;border:1px solid #15803d;padding:0 0.4em;color:#17232d">green</span> is other AI agents, <span style="background:#f3f4f6;border:1px solid #6b7280;padding:0 0.4em;color:#17232d">gray</span> is a repository.</p>
+
+The same flow as a sequence, with the tools that carry each step today. I give instructions to Claude Code and Devin in parallel from [herdr](https://github.com/herdrdev/herdr), and an AI session merges the pull request after review.
+
+<pre class="mermaid">
+sequenceDiagram
+  actor Me
+  participant CC as Claude Code
+  participant DV as Devin
+  participant KB as Kaneo board
+  participant AK as akapen
+  participant RV as AI reviewer
+  participant GH as GitHub
+  Me->>CC: Instruct, from herdr
+  Me->>DV: Instruct in parallel, from herdr
+  CC->>KB: Find the project, create a task, attach the session
+  DV->>KB: Same, one task per session
+  CC->>AK: Publish the plan and the decision queue
+  DV->>AK: Add its own decisions to the queue
+  Me->>AK: Answer decisions, comment on lines
+  AK-->>CC: Pushed through the MCP channel, work goes on at once
+  Me->>DV: Tell it that I answered
+  CC->>GH: Open a pull request
+  CC->>RV: Ask for a review
+  RV-->>CC: Review report
+  CC->>GH: Address findings and merge
+  Me->>CC: Start the retrospective
+  CC->>KB: Close the task
+</pre>
+
+## Where it is heading
+
+The loop is moving onto a few small protocols, each owned by one tool. Every tool stays replaceable, and everything that needs me ends up in one place.
+
+| Protocol | Tool | What it carries |
+|---|---|---|
+| Work | [fuda](https://github.com/TakashiAihara/fuda) | Projects, tasks, the frame of each session, a session's own to-dos, the decision queue and reports |
+| Implementation and spec | [ccx](https://github.com/TakashiAihara/ccx) | Hides the differences between agents such as Claude Code and Devin: starting and resuming sessions, delivering messages, session transcripts |
+| Documents | [akapen](https://github.com/TakashiAihara/akapen) | Line comments on documents, nothing else |
+| Notifications and monitoring | A separate service, not built yet | Sends each kind of alert to the right place, such as LINE or Telegram |
+
+- The end goal is to work only through fuda and never read terminal output. herdr is how I watch running agents today, so fuda will also need to stop an agent midway and answer its permission prompts.
+- fuda takes over the Kaneo board, the decision queue that lives in akapen today, and each session's to-dos. akapen goes back to line comments on documents.
+- [eda](https://github.com/TakashiAihara/eda), my mind map, will become part of fuda so that tasks can be created straight from a map. [cchist](https://github.com/TakashiAihara/cchist) and [cctr](https://github.com/TakashiAihara/cctr), which read session transcripts, move under ccx.
+- Some things stay outside the protocols: pull request review stays on GitHub, rules and notes stay in their own repositories, and which agent and model take a task is decided by AI, which then goes ahead without asking me.
+
+<pre class="mermaid">
+sequenceDiagram
+  actor Me
+  participant FU as fuda
+  participant BR as Bridge
+  participant CX as ccx
+  participant CC as Claude Code
+  participant DV as Devin
+  participant AK as akapen
+  participant GH as GitHub
+  Me->>FU: Start a task from the web UI
+  FU->>BR: Webhook
+  BR->>CX: Start a session
+  CX->>CC: Start Claude Code, or Devin
+  CC->>FU: Attach the session to the task
+  CC->>FU: Post to-dos and decisions as items
+  DV->>FU: Post decisions as items
+  Me->>FU: Answer in the web UI, stamped as human
+  FU-->>CC: Push the answer through the fuda channel
+  FU->>BR: Webhook for an answer meant for Devin
+  BR->>CX: Send through the ccx-agent API
+  CX-->>DV: Deliver the answer
+  CC->>AK: Publish a document
+  Me->>AK: Comment on lines
+  AK-->>CC: Pushed through the MCP channel
+  opt A comment needs a decision
+    BR->>FU: Create an item that links back to the document
+  end
+  CC->>GH: Pull request, AI review, merge
+  CC->>FU: Report what the retrospective changed, close the session
+  Note over BR,CX: If the session has ended, the bridge asks ccx to resume it first
+</pre>
+
+### Crossing a boundary
+
+- No tool talks to another directly. fuda is public and only emits generic webhooks. Small bridges in my rules repository connect it to ccx and akapen.
+- One task ID and session ID from fuda travel with ccx messages and akapen documents, so a change can be traced across all three.
+- The server stamps every answer as human (from the web UI) or agent (from MCP or the CLI). Decision and approval items accept only human answers. It is self-declared and guards against accidents, not against impersonation.
+- fuda pushes to an agent only the answers to that agent's own questions.
+- Starting and resuming sessions belongs to ccx. Deciding what to work on belongs to me, or to an AI session acting as a project manager.
+
+### Retrospectives in the new shape
+
+<pre class="mermaid">
+sequenceDiagram
+  actor Me
+  participant CC as Session
+  participant FK as Forked retrospective
+  participant FU as fuda
+  participant RR as Rules repository
+  loop At every context compaction
+    CC->>FK: Fork a retrospective
+    FK->>RR: Propose changes through pull requests
+    FK->>FU: Leave unfinished items for the parent session
+  end
+  Me->>CC: Start the session retrospective
+  CC->>FU: Check that no decision is waiting
+  CC->>RR: New rule, skill or tool through a pull request
+  CC->>FU: Report what changed, no reply needed
+  CC->>FU: Close the session
+</pre>
 
 ## One session, one scope
 
