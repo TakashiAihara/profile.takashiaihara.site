@@ -1,0 +1,105 @@
+---
+import Layout from "../layouts/BlogPost.astro";
+import stats from "../data/package-stats.json";
+
+const REPO_COUNT = stats.totals.reposWithPackageJson;
+const MIN_REPOS = 2;
+const TOP_N = 60;
+const qualifying = stats.packages.filter((p) => p.repoCount >= MIN_REPOS);
+const items = qualifying.slice(0, TOP_N);
+const maxCount = stats.packages[0]?.repoCount ?? 1;
+const pct = (n: number) => `${Math.round((n / REPO_COUNT) * 100)}%`;
+const shown = items.length;
+const rest = qualifying.length - shown;
+const hiddenMax = qualifying[shown]?.repoCount ?? MIN_REPOS;
+
+const pmEntries = Object.entries(stats.packageManagers).sort(
+  (a, b) => (b[1] as number) - (a[1] as number),
+);
+const flagCount = (f: string) =>
+  stats.repos.filter((r) => r.flags.includes(f)).length;
+const singleRepo = stats.packages.filter((p) => p.repoCount === 1).length;
+---
+
+<Layout
+  title="Tech Stack"
+  description="Packages and tools used across my public GitHub repositories, collected automatically every week."
+  pubDate={new Date("2026-12-20")}
+  updatedDate={new Date(stats.generatedAt)}
+>
+  <p>
+    Every week a GitHub Action scans my public repositories for
+    <code>package.json</code> files and counts how many repos use each package.
+    Repositories counted here are public, non-fork, and pushed within the last{" "}
+    {stats.window.activeDays} days — {stats.totals.reposWithPackageJson} of{" "}
+    {stats.totals.reposListed} qualify. Forks, archived repos, and private
+    repositories are excluded.
+  </p>
+
+  <h2>Package managers</h2>
+  <table>
+    <thead>
+      <tr><th>Manager</th><th>Repos</th><th>Share</th></tr>
+    </thead>
+    <tbody>
+      {pmEntries.map(([pm, count]) => (
+        <tr>
+          <td><code>{pm}</code></td>
+          <td>{count}</td>
+          <td>{pct(count as number)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    Detected from root lockfiles. <code>bun test</code> appears in scripts of{" "}
+    {flagCount("bun-test")} repos, a <code>workspaces</code> field in{" "}
+    {flagCount("workspaces")}, and <code>bun build</code> /{" "}
+    <code>--compile</code> in {flagCount("bun-build")}.
+  </p>
+
+  <h2>Most used packages</h2>
+  <p>
+    Packages appearing in at least {MIN_REPOS} repositories, sorted by repo
+    count. The bar is relative to the most-used package.
+  </p>
+  <ul class="career-list">
+    {items.map((p) => (
+      <li class="career-item">
+        <strong>
+          <code>{p.name}</code>
+        </strong>
+        <span class="years">
+          {p.repoCount} {p.repoCount === 1 ? "repo" : "repos"} · {pct(p.repoCount)}
+        </span>
+        <span class="meter" aria-hidden="true">
+          <span style={`--bar: ${(p.repoCount / maxCount) * 100}%`} />
+        </span>
+      </li>
+    ))}
+  </ul>
+  {rest > 0 && (
+    <p>
+      …and {rest} more packages used by {hiddenMax} or fewer repos each.
+    </p>
+  )}
+  {singleRepo > 0 && (
+    <p>
+      {singleRepo} {singleRepo === 1 ? "package appears" : "packages appear"} in
+      a single repository.
+    </p>
+  )}
+
+  <p>
+    Data is generated {new Date(stats.generatedAt).toISOString().slice(0, 10)};
+    the raw JSON lives at{" "}
+    <a href="https://github.com/TakashiAihara/profile.takashiaihara.site/blob/main/src/data/package-stats.json">
+      src/data/package-stats.json
+    </a>{" "}
+    and is refreshed by{" "}
+    <a href="https://github.com/TakashiAihara/profile.takashiaihara.site/blob/main/scripts/collect-package-stats.ts">
+      scripts/collect-package-stats.ts
+    </a>
+    .
+  </p>
+</Layout>

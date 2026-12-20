@@ -1,0 +1,4343 @@
+{
+  "generatedAt": "2026-12-20T10:09:06.944Z",
+  "owner": "TakashiAihara",
+  "window": {
+    "activeDays": 183,
+    "since": "2026-06-20"
+  },
+  "totals": {
+    "reposListed": 50,
+    "reposWithPackageJson": 39,
+    "reposWithoutPackageJson": 11,
+    "reposWithErrors": 0
+  },
+  "packageManagers": {
+    "bun": 29,
+    "pnpm": 7,
+    "npm": 3
+  },
+  "repos": [
+    {
+      "name": ".github",
+      "pushedAt": "2026-11-07T11:38:41Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": ".install",
+      "pushedAt": "2026-11-18T16:07:26Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "9router-cli",
+      "pushedAt": "2026-11-18T16:06:53Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "lefthook",
+        "oxfmt",
+        "oxlint"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "akapen",
+      "pushedAt": "2026-12-16T03:05:58Z",
+      "packageJsonCount": 6,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@akapen/core",
+        "@akapen/server",
+        "@akapen/shared",
+        "@akapen/web",
+        "@dbml/parse",
+        "@hono/valibot-validator",
+        "@hpcc-js/wasm-graphviz",
+        "@modelcontextprotocol/sdk",
+        "@playwright/test",
+        "@total-typescript/ts-reset",
+        "@tsconfig/bun",
+        "@tsconfig/strictest",
+        "@types/bun",
+        "highlight.js",
+        "hono",
+        "lefthook",
+        "markdown-it",
+        "mermaid",
+        "oxfmt",
+        "oxlint",
+        "typescript",
+        "valibot",
+        "vitest"
+      ],
+      "flags": [
+        "bun-build",
+        "workspaces"
+      ]
+    },
+    {
+      "name": "aki",
+      "pushedAt": "2026-11-17T06:55:36Z",
+      "packageJsonCount": 7,
+      "lockfiles": [
+        "pnpm-lock.yaml"
+      ],
+      "packageManagers": [
+        "pnpm"
+      ],
+      "packages": [
+        "@aki/shared",
+        "@babel/core",
+        "@nestjs/cli",
+        "@nestjs/common",
+        "@nestjs/config",
+        "@nestjs/core",
+        "@nestjs/passport",
+        "@nestjs/platform-express",
+        "@nestjs/schedule",
+        "@nestjs/schematics",
+        "@nestjs/swagger",
+        "@nestjs/terminus",
+        "@nestjs/testing",
+        "@nestjs/throttler",
+        "@nestjs/typeorm",
+        "@react-native-async-storage/async-storage",
+        "@react-navigation/bottom-tabs",
+        "@react-navigation/native",
+        "@react-navigation/native-stack",
+        "@tanstack/react-query",
+        "@types/express",
+        "@types/inquirer",
+        "@types/jest",
+        "@types/node",
+        "@types/passport-google-oauth20",
+        "@types/passport-jwt",
+        "@types/pg",
+        "@types/react",
+        "@types/react-dom",
+        "@types/supertest",
+        "@types/uuid",
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "autoprefixer",
+        "axios",
+        "chalk",
+        "class-transformer",
+        "class-validator",
+        "cli-table3",
+        "clsx",
+        "commander",
+        "conf",
+        "date-fns",
+        "drizzle-kit",
+        "drizzle-orm",
+        "eslint",
+        "eslint-config-next",
+        "eslint-config-prettier",
+        "eslint-plugin-prettier",
+        "expo",
+        "expo-secure-store",
+        "expo-status-bar",
+        "helmet",
+        "inquirer",
+        "ioredis",
+        "jest",
+        "jest-extended",
+        "jose",
+        "lucide-react",
+        "nestjs-pino",
+        "next",
+        "open",
+        "ora",
+        "passport",
+        "passport-apple",
+        "passport-google-oauth20",
+        "passport-jwt",
+        "pg",
+        "pino-http",
+        "pino-pretty",
+        "postcss",
+        "prettier",
+        "react",
+        "react-dom",
+        "react-native",
+        "react-native-safe-area-context",
+        "react-native-screens",
+        "reflect-metadata",
+        "rxjs",
+        "source-map-support",
+        "supertest",
+        "tailwind-merge",
+        "tailwindcss",
+        "ts-jest",
+        "ts-loader",
+        "ts-node",
+        "tsconfig-paths",
+        "typeorm",
+        "typescript",
+        "uuid"
+      ],
+      "flags": []
+    },
+    {
+      "name": "beeminder-cli",
+      "pushedAt": "2026-11-20T14:49:13Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@stoplight/prism-cli",
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "lefthook",
+        "orval",
+        "oxfmt",
+        "oxlint",
+        "typescript"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "biome-monorepo-test",
+      "pushedAt": "2026-11-20T10:48:45Z",
+      "packageJsonCount": 7,
+      "lockfiles": [
+        "pnpm-lock.yaml"
+      ],
+      "packageManagers": [
+        "pnpm"
+      ],
+      "packages": [
+        "@acme/backend",
+        "@biomejs/biome",
+        "@nestjs/cli",
+        "@nestjs/common",
+        "@nestjs/core",
+        "@nestjs/platform-express",
+        "@nestjs/schematics",
+        "@nestjs/terminus",
+        "@nestjs/testing",
+        "@packages/shared-constants",
+        "@packages/shared-schemas",
+        "@swc/cli",
+        "@swc/core",
+        "@t3-oss/env-nextjs",
+        "@tailwindcss/postcss",
+        "@tanstack/react-query",
+        "@tooling/biome",
+        "@tooling/tsconfig",
+        "@trpc/client",
+        "@trpc/react-query",
+        "@trpc/server",
+        "@tsconfig/strictest",
+        "@types/express",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "axios",
+        "geist",
+        "next",
+        "postcss",
+        "react",
+        "react-dom",
+        "reflect-metadata",
+        "rxjs",
+        "server-only",
+        "source-map-support",
+        "superjson",
+        "supertest",
+        "tailwindcss",
+        "turbo",
+        "typescript",
+        "unplugin-swc",
+        "zod"
+      ],
+      "flags": []
+    },
+    {
+      "name": "cchist",
+      "pushedAt": "2026-11-18T16:09:57Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "commander",
+        "lefthook",
+        "oxfmt",
+        "oxlint",
+        "typescript"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "cctr",
+      "pushedAt": "2026-11-18T16:10:02Z",
+      "packageJsonCount": 5,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@bufbuild/protobuf",
+        "@cctr/agent",
+        "@cctr/core",
+        "@cctr/proto",
+        "@connectrpc/connect",
+        "@connectrpc/connect-web",
+        "@types/bun",
+        "commander",
+        "hono",
+        "oxfmt",
+        "oxlint",
+        "typescript"
+      ],
+      "flags": [
+        "bun-build",
+        "bun-test",
+        "workspaces"
+      ]
+    },
+    {
+      "name": "ccx",
+      "pushedAt": "2026-12-19T12:37:15Z",
+      "packageJsonCount": 5,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@bufbuild/protobuf",
+        "@ccx/core",
+        "@ccx/hub",
+        "@ccx/proto",
+        "@connectrpc/connect",
+        "@connectrpc/connect-node",
+        "@connectrpc/connect-web",
+        "@duckdb/node-api",
+        "@types/bun",
+        "commander",
+        "drizzle-orm",
+        "hono",
+        "typescript"
+      ],
+      "flags": [
+        "bun-test",
+        "workspaces"
+      ]
+    },
+    {
+      "name": "claude-skills",
+      "pushedAt": "2026-11-18T11:37:11Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "coderabbit-cli",
+      "pushedAt": "2026-11-18T16:10:09Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "commander",
+        "orval",
+        "typescript"
+      ],
+      "flags": [
+        "bun-build",
+        "bun-test"
+      ]
+    },
+    {
+      "name": "coincheck-cli",
+      "pushedAt": "2026-11-18T16:13:15Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "lefthook",
+        "oxfmt",
+        "oxlint"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "devin-cli",
+      "pushedAt": "2026-11-08T12:28:18Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "lefthook",
+        "orval",
+        "oxfmt",
+        "oxlint",
+        "yaml"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "eda",
+      "pushedAt": "2026-11-18T16:10:16Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@modelcontextprotocol/sdk",
+        "@types/bun",
+        "playwright",
+        "typescript"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "elkg-stack",
+      "pushedAt": "2026-11-23T17:03:37Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "extension-watch",
+      "pushedAt": "2026-11-21T15:36:36Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "playwright"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "freshrss-cli",
+      "pushedAt": "2026-11-18T16:15:44Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "lefthook",
+        "orval",
+        "oxfmt",
+        "oxlint",
+        "typescript"
+      ],
+      "flags": [
+        "bun-build",
+        "bun-test"
+      ]
+    },
+    {
+      "name": "fuda",
+      "pushedAt": "2026-12-19T16:28:56Z",
+      "packageJsonCount": 5,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@fuda/core",
+        "@fuda/server",
+        "@modelcontextprotocol/client",
+        "@modelcontextprotocol/server",
+        "@playwright/test",
+        "@tanstack/react-query",
+        "@tsconfig/bun",
+        "@tsconfig/strictest",
+        "@types/bun",
+        "@types/react",
+        "@types/react-dom",
+        "@vitejs/plugin-react",
+        "drizzle-kit",
+        "drizzle-orm",
+        "hono",
+        "oxfmt",
+        "oxlint",
+        "postgres",
+        "react",
+        "react-dom",
+        "react-markdown",
+        "remark-breaks",
+        "remark-gfm",
+        "typescript",
+        "vite",
+        "vitest",
+        "zod"
+      ],
+      "flags": [
+        "workspaces"
+      ]
+    },
+    {
+      "name": "github-notifications-ntfy",
+      "pushedAt": "2026-11-14T14:36:04Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "typescript"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "gmocoin-cli",
+      "pushedAt": "2026-11-18T16:13:26Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "lefthook",
+        "oxfmt",
+        "oxlint"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "herdr-plugins",
+      "pushedAt": "2026-12-17T15:54:27Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "hibi",
+      "pushedAt": "2026-11-11T00:48:17Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "image-review",
+      "pushedAt": "2026-11-19T16:41:48Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "oxfmt",
+        "oxlint"
+      ],
+      "flags": [
+        "bun-build",
+        "bun-test"
+      ]
+    },
+    {
+      "name": "kaneo-cli",
+      "pushedAt": "2026-12-14T01:48:43Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@types/node",
+        "fast-check",
+        "jq-wasm",
+        "knip",
+        "orval",
+        "oxfmt",
+        "oxlint",
+        "oxlint-tsgolint",
+        "typescript",
+        "zod"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "karakeep-advanced",
+      "pushedAt": "2026-11-18T16:13:41Z",
+      "packageJsonCount": 2,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@biomejs/biome",
+        "@playwright/test",
+        "@types/react",
+        "@types/react-dom",
+        "@wxt-dev/module-react",
+        "cmdk",
+        "openapi-fetch",
+        "openapi-typescript",
+        "react",
+        "react-dom",
+        "typescript",
+        "vitest",
+        "wxt"
+      ],
+      "flags": [
+        "workspaces"
+      ]
+    },
+    {
+      "name": "kintoneUtil",
+      "pushedAt": "2026-12-08T03:53:18Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "package-lock.json"
+      ],
+      "packageManagers": [
+        "npm"
+      ],
+      "packages": [
+        "@babel/core",
+        "@babel/plugin-proposal-class-properties",
+        "@babel/preset-env",
+        "@babel/preset-typescript",
+        "@cybozu/eslint-config",
+        "@kintone/customize-uploader",
+        "@kintone/dts-gen",
+        "@kintone/plugin-manifest-validator",
+        "@kintone/plugin-packer",
+        "@kintone/plugin-uploader",
+        "@types/classnames",
+        "@types/gapi",
+        "@types/jquery",
+        "@types/jquery.timepicker",
+        "@types/moment",
+        "@types/sweetalert",
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "babel-cli",
+        "babel-loader",
+        "dotenv",
+        "eslint",
+        "eslint-config-prettier",
+        "eslint-config-standard",
+        "eslint-plugin-import",
+        "eslint-plugin-jquery",
+        "eslint-plugin-node",
+        "eslint-plugin-prettier",
+        "eslint-plugin-promise",
+        "eslint-plugin-standard",
+        "fork-ts-checker-webpack-plugin",
+        "html-loader",
+        "html-webpack-plugin",
+        "npm-check-updates",
+        "npm-run-all",
+        "prettier",
+        "puppeteer",
+        "rimraf",
+        "selenium-webdriver",
+        "typescript",
+        "webpack",
+        "webpack-cli"
+      ],
+      "flags": []
+    },
+    {
+      "name": "kiwame",
+      "pushedAt": "2026-12-14T13:39:50Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "commander",
+        "hono",
+        "lefthook",
+        "marked",
+        "oxfmt",
+        "oxlint",
+        "typescript",
+        "zod"
+      ],
+      "flags": [
+        "bun-build",
+        "bun-test"
+      ]
+    },
+    {
+      "name": "memoleaf",
+      "pushedAt": "2026-12-16T12:36:22Z",
+      "packageJsonCount": 10,
+      "lockfiles": [
+        "pnpm-lock.yaml"
+      ],
+      "packageManagers": [
+        "pnpm"
+      ],
+      "packages": [
+        "@acme/api",
+        "@acme/auth",
+        "@acme/db",
+        "@acme/eslint-config",
+        "@acme/prettier-config",
+        "@acme/tailwind-config",
+        "@acme/type",
+        "@chakra-ui/next-js",
+        "@chakra-ui/react",
+        "@emotion/react",
+        "@emotion/styled",
+        "@ianvs/prettier-plugin-sort-imports",
+        "@manypkg/cli",
+        "@next-auth/prisma-adapter",
+        "@playwright/test",
+        "@prisma/client",
+        "@t3-oss/env-nextjs",
+        "@tanstack/react-query",
+        "@testing-library/react",
+        "@trpc/client",
+        "@trpc/next",
+        "@trpc/react-query",
+        "@trpc/server",
+        "@types/eslint",
+        "@types/node",
+        "@types/prettier",
+        "@types/react",
+        "@types/react-dom",
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "@vitejs/plugin-react",
+        "@vitest/coverage-istanbul",
+        "@vitest/coverage-v8",
+        "autoprefixer",
+        "dotenv-cli",
+        "eslint",
+        "eslint-config-next",
+        "eslint-config-prettier",
+        "eslint-config-turbo",
+        "eslint-plugin-react",
+        "framer-motion",
+        "husky",
+        "jsdom",
+        "next",
+        "next-auth",
+        "playwright-test-coverage",
+        "postcss",
+        "prettier",
+        "prettier-plugin-packagejson",
+        "prettier-plugin-tailwindcss",
+        "prisma",
+        "prisma-dbml-generator",
+        "react",
+        "react-dom",
+        "react-hook-form",
+        "semver",
+        "superjson",
+        "tailwindcss",
+        "tsx",
+        "turbo",
+        "typescript",
+        "vitest",
+        "zod",
+        "zod-prisma-types"
+      ],
+      "flags": []
+    },
+    {
+      "name": "mf2actual",
+      "pushedAt": "2026-08-23T15:04:45Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@actual-app/api",
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "oxfmt",
+        "oxlint",
+        "typescript"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "mfme-cli",
+      "pushedAt": "2026-11-18T16:13:46Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "lefthook",
+        "oxfmt",
+        "oxlint",
+        "playwright",
+        "typescript"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "mottainai",
+      "pushedAt": "2026-11-17T06:56:53Z",
+      "packageJsonCount": 4,
+      "lockfiles": [
+        "pnpm-lock.yaml"
+      ],
+      "packageManagers": [
+        "pnpm"
+      ],
+      "packages": [
+        "@babel/core",
+        "@biomejs/biome",
+        "@expo/vector-icons",
+        "@hono/node-server",
+        "@hono/trpc-server",
+        "@mottainai/shared",
+        "@react-navigation/native",
+        "@tanstack/react-query",
+        "@trpc/client",
+        "@trpc/react-query",
+        "@trpc/server",
+        "@types/better-sqlite3",
+        "@types/node",
+        "@types/pixelmatch",
+        "@types/pngjs",
+        "@types/react",
+        "@vitest/ui",
+        "better-sqlite3",
+        "drizzle-kit",
+        "drizzle-orm",
+        "expo",
+        "expo-camera",
+        "expo-router",
+        "expo-status-bar",
+        "hono",
+        "pixelmatch",
+        "pngjs",
+        "react",
+        "react-native",
+        "react-native-safe-area-context",
+        "react-native-screens",
+        "tsx",
+        "turbo",
+        "typescript",
+        "vitest",
+        "zod"
+      ],
+      "flags": [
+        "workspaces"
+      ]
+    },
+    {
+      "name": "mushirase",
+      "pushedAt": "2026-11-22T09:36:52Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@types/semver",
+        "commander",
+        "fast-xml-parser",
+        "semver",
+        "typescript"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "next13-prisma-nextauth",
+      "pushedAt": "2026-11-21T10:04:18Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "pnpm-lock.yaml"
+      ],
+      "packageManagers": [
+        "pnpm"
+      ],
+      "packages": [
+        "@ianvs/prettier-plugin-sort-imports",
+        "@manypkg/cli",
+        "@next-auth/prisma-adapter",
+        "@prisma/client",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "autoprefixer",
+        "eslint",
+        "eslint-config-next",
+        "next",
+        "next-auth",
+        "postcss",
+        "prettier",
+        "prettier-plugin-packagejson",
+        "prettier-plugin-tailwindcss",
+        "prisma",
+        "react",
+        "react-dom",
+        "tailwindcss",
+        "typescript",
+        "zod"
+      ],
+      "flags": []
+    },
+    {
+      "name": "oci-compose",
+      "pushedAt": "2026-12-14T17:17:06Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "ollama-cloud-review",
+      "pushedAt": "2026-11-01T00:34:44Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "one-factor",
+      "pushedAt": "2026-12-10T01:58:02Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "package-lock.json"
+      ],
+      "packageManagers": [
+        "npm"
+      ],
+      "packages": [
+        "@nestjs/cli",
+        "@nestjs/common",
+        "@nestjs/core",
+        "@nestjs/platform-express",
+        "@nestjs/schematics",
+        "@nestjs/testing",
+        "@swc/cli",
+        "@swc/core",
+        "@types/express",
+        "@types/jest",
+        "@types/node",
+        "@types/supertest",
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "eslint",
+        "eslint-config-prettier",
+        "eslint-plugin-prettier",
+        "jest",
+        "prettier",
+        "reflect-metadata",
+        "rxjs",
+        "source-map-support",
+        "supertest",
+        "ts-jest",
+        "ts-loader",
+        "ts-node",
+        "tsconfig-paths",
+        "typescript"
+      ],
+      "flags": []
+    },
+    {
+      "name": "opencode-review",
+      "pushedAt": "2026-11-30T14:15:32Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "openrouter-review",
+      "pushedAt": "2026-11-30T14:17:49Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "pomo-tree",
+      "pushedAt": "2026-07-15T02:51:23Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@tauri-apps/api",
+        "@tauri-apps/cli",
+        "@tauri-apps/plugin-opener",
+        "@types/react",
+        "@types/react-dom",
+        "@vitejs/plugin-react",
+        "react",
+        "react-dom",
+        "typescript",
+        "vite"
+      ],
+      "flags": []
+    },
+    {
+      "name": "prep-hamster",
+      "pushedAt": "2026-12-13T12:23:04Z",
+      "packageJsonCount": 9,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@expo/vector-icons",
+        "@hono/zod-openapi",
+        "@prep-hamster/api",
+        "@prep-hamster/api-client",
+        "@prep-hamster/db",
+        "@prep-hamster/jan-api",
+        "@prep-hamster/schema",
+        "@react-native-async-storage/async-storage",
+        "@react-native-community/datetimepicker",
+        "@scalar/hono-api-reference",
+        "@supabase/supabase-js",
+        "@types/aes-js",
+        "@types/bun",
+        "@types/react",
+        "@typescript/native-preview",
+        "aes-js",
+        "citty",
+        "drizzle-kit",
+        "drizzle-orm",
+        "drizzle-zod",
+        "expo",
+        "expo-camera",
+        "expo-constants",
+        "expo-crypto",
+        "expo-image",
+        "expo-image-manipulator",
+        "expo-image-picker",
+        "expo-linking",
+        "expo-router",
+        "expo-secure-store",
+        "expo-status-bar",
+        "expo-system-ui",
+        "expo-web-browser",
+        "hono",
+        "lefthook",
+        "oxfmt",
+        "oxlint",
+        "postgres",
+        "react",
+        "react-dom",
+        "react-native",
+        "react-native-gesture-handler",
+        "react-native-get-random-values",
+        "react-native-reanimated",
+        "react-native-safe-area-context",
+        "react-native-screens",
+        "react-native-web",
+        "react-native-worklets",
+        "supabase",
+        "turbo",
+        "typescript",
+        "zod"
+      ],
+      "flags": [
+        "bun-test",
+        "workspaces"
+      ]
+    },
+    {
+      "name": "profile.takashiaihara.site",
+      "pushedAt": "2026-12-20T09:47:27Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "pnpm-lock.yaml"
+      ],
+      "packageManagers": [
+        "pnpm"
+      ],
+      "packages": [
+        "@astrojs/mdx",
+        "@astrojs/partytown",
+        "@astrojs/rss",
+        "@astrojs/sitemap",
+        "@iconify-json/ant-design",
+        "@iconify-json/bi",
+        "@iconify-json/ph",
+        "@iconify-json/simple-icons",
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "astro",
+        "astro-icon",
+        "eslint",
+        "eslint-plugin-astro",
+        "eslint-plugin-import",
+        "prettier",
+        "prettier-plugin-astro",
+        "sharp",
+        "vercel"
+      ],
+      "flags": []
+    },
+    {
+      "name": "secure-cookie-viewer",
+      "pushedAt": "2026-12-14T07:40:15Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "acorn",
+        "acorn-walk",
+        "playwright"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "seien",
+      "pushedAt": "2026-11-26T15:26:32Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@pixiv/three-vrm",
+        "@playwright/test",
+        "@types/bun",
+        "@types/node",
+        "@types/three",
+        "electron",
+        "electron-builder",
+        "electron-vite",
+        "oxfmt",
+        "oxlint",
+        "three",
+        "typescript",
+        "vite"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "seki",
+      "pushedAt": "2026-11-18T16:10:57Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "commander",
+        "typescript"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    },
+    {
+      "name": "takashi-aihara.info.gatsby",
+      "pushedAt": "2026-12-11T21:39:25Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "package-lock.json",
+        "yarn.lock"
+      ],
+      "packageManagers": [
+        "npm"
+      ],
+      "packages": [
+        "@babel/preset-env",
+        "@babel/preset-react",
+        "@babel/preset-typescript",
+        "@fontsource-variable/montserrat",
+        "@fontsource/merriweather",
+        "@mdx-js/react",
+        "@react-icons/all-files",
+        "@storybook/addon-essentials",
+        "@storybook/addon-interactions",
+        "@storybook/addon-links",
+        "@storybook/blocks",
+        "@storybook/react",
+        "@storybook/react-webpack5",
+        "@storybook/testing-library",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "autoprefixer",
+        "eslint",
+        "eslint-config-airbnb",
+        "eslint-config-airbnb-typescript",
+        "eslint-config-prettier",
+        "eslint-plugin-import",
+        "eslint-plugin-jsx-a11y",
+        "eslint-plugin-prettier",
+        "eslint-plugin-react",
+        "eslint-plugin-react-hooks",
+        "eslint-plugin-storybook",
+        "gatsby",
+        "gatsby-plugin-feed",
+        "gatsby-plugin-google-gtag",
+        "gatsby-plugin-image",
+        "gatsby-plugin-manifest",
+        "gatsby-plugin-mdx",
+        "gatsby-plugin-postcss",
+        "gatsby-plugin-sharp",
+        "gatsby-plugin-sitemap",
+        "gatsby-plugin-typegen",
+        "gatsby-remark-images",
+        "gatsby-remark-prismjs",
+        "gatsby-remark-responsive-iframe",
+        "gatsby-source-filesystem",
+        "gatsby-transformer-remark",
+        "gatsby-transformer-sharp",
+        "postcss",
+        "prettier",
+        "prismjs",
+        "prop-types",
+        "react",
+        "react-dom",
+        "react-twitter-embed",
+        "storybook",
+        "tailwindcss",
+        "typescript"
+      ],
+      "flags": []
+    },
+    {
+      "name": "TakashiAihara",
+      "pushedAt": "2026-11-18T16:09:46Z",
+      "packageJsonCount": 0,
+      "lockfiles": [],
+      "packageManagers": [
+        "none"
+      ],
+      "packages": [],
+      "flags": []
+    },
+    {
+      "name": "takashiaihara.github.io",
+      "pushedAt": "2026-11-17T01:47:09Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "pnpm-lock.yaml"
+      ],
+      "packageManagers": [
+        "pnpm"
+      ],
+      "packages": [
+        "@fontsource/merriweather",
+        "@fontsource/montserrat",
+        "gatsby",
+        "gatsby-plugin-feed",
+        "gatsby-plugin-image",
+        "gatsby-plugin-manifest",
+        "gatsby-plugin-sharp",
+        "gatsby-remark-images",
+        "gatsby-remark-prismjs",
+        "gatsby-remark-responsive-iframe",
+        "gatsby-source-filesystem",
+        "gatsby-transformer-remark",
+        "gatsby-transformer-sharp",
+        "prettier",
+        "prismjs",
+        "react",
+        "react-dom"
+      ],
+      "flags": []
+    },
+    {
+      "name": "tsuzuri",
+      "pushedAt": "2026-11-18T16:11:02Z",
+      "packageJsonCount": 8,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@biomejs/biome",
+        "@extractus/feed-extractor",
+        "@modelcontextprotocol/sdk",
+        "@tsuzuri/api",
+        "@tsuzuri/core",
+        "@tsuzuri/db",
+        "@tsuzuri/store",
+        "@types/bun",
+        "@types/turndown",
+        "commander",
+        "drizzle-orm",
+        "fast-xml-parser",
+        "hono",
+        "hyparquet",
+        "hyparquet-compressors",
+        "hyparquet-writer",
+        "p-queue",
+        "postgres",
+        "turndown",
+        "typescript",
+        "zod"
+      ],
+      "flags": [
+        "bun-test",
+        "workspaces"
+      ]
+    },
+    {
+      "name": "uptime-kuma-cli",
+      "pushedAt": "2026-12-01T00:20:46Z",
+      "packageJsonCount": 1,
+      "lockfiles": [
+        "bun.lock"
+      ],
+      "packageManagers": [
+        "bun"
+      ],
+      "packages": [
+        "@types/bun",
+        "@typescript/native-preview",
+        "commander",
+        "lefthook",
+        "oxfmt",
+        "oxlint",
+        "socket.io",
+        "socket.io-client"
+      ],
+      "flags": [
+        "bun-test"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "name": "typescript",
+      "repoCount": 29,
+      "repos": [
+        "akapen",
+        "aki",
+        "beeminder-cli",
+        "biome-monorepo-test",
+        "cchist",
+        "cctr",
+        "ccx",
+        "coderabbit-cli",
+        "eda",
+        "freshrss-cli",
+        "fuda",
+        "github-notifications-ntfy",
+        "kaneo-cli",
+        "karakeep-advanced",
+        "kintoneUtil",
+        "kiwame",
+        "memoleaf",
+        "mf2actual",
+        "mfme-cli",
+        "mottainai",
+        "mushirase",
+        "next13-prisma-nextauth",
+        "one-factor",
+        "pomo-tree",
+        "prep-hamster",
+        "seien",
+        "seki",
+        "takashi-aihara.info.gatsby",
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@types/bun",
+      "repoCount": 25,
+      "repos": [
+        "9router-cli",
+        "akapen",
+        "beeminder-cli",
+        "cchist",
+        "cctr",
+        "ccx",
+        "coderabbit-cli",
+        "coincheck-cli",
+        "devin-cli",
+        "eda",
+        "freshrss-cli",
+        "fuda",
+        "github-notifications-ntfy",
+        "gmocoin-cli",
+        "image-review",
+        "kaneo-cli",
+        "kiwame",
+        "mf2actual",
+        "mfme-cli",
+        "mushirase",
+        "prep-hamster",
+        "seien",
+        "seki",
+        "tsuzuri",
+        "uptime-kuma-cli"
+      ]
+    },
+    {
+      "name": "commander",
+      "repoCount": 19,
+      "repos": [
+        "9router-cli",
+        "aki",
+        "beeminder-cli",
+        "cchist",
+        "cctr",
+        "ccx",
+        "coderabbit-cli",
+        "coincheck-cli",
+        "devin-cli",
+        "freshrss-cli",
+        "gmocoin-cli",
+        "image-review",
+        "kiwame",
+        "mf2actual",
+        "mfme-cli",
+        "mushirase",
+        "seki",
+        "tsuzuri",
+        "uptime-kuma-cli"
+      ]
+    },
+    {
+      "name": "oxfmt",
+      "repoCount": 18,
+      "repos": [
+        "9router-cli",
+        "akapen",
+        "beeminder-cli",
+        "cchist",
+        "cctr",
+        "coincheck-cli",
+        "devin-cli",
+        "freshrss-cli",
+        "fuda",
+        "gmocoin-cli",
+        "image-review",
+        "kaneo-cli",
+        "kiwame",
+        "mf2actual",
+        "mfme-cli",
+        "prep-hamster",
+        "seien",
+        "uptime-kuma-cli"
+      ]
+    },
+    {
+      "name": "oxlint",
+      "repoCount": 18,
+      "repos": [
+        "9router-cli",
+        "akapen",
+        "beeminder-cli",
+        "cchist",
+        "cctr",
+        "coincheck-cli",
+        "devin-cli",
+        "freshrss-cli",
+        "fuda",
+        "gmocoin-cli",
+        "image-review",
+        "kaneo-cli",
+        "kiwame",
+        "mf2actual",
+        "mfme-cli",
+        "prep-hamster",
+        "seien",
+        "uptime-kuma-cli"
+      ]
+    },
+    {
+      "name": "lefthook",
+      "repoCount": 12,
+      "repos": [
+        "9router-cli",
+        "akapen",
+        "beeminder-cli",
+        "cchist",
+        "coincheck-cli",
+        "devin-cli",
+        "freshrss-cli",
+        "gmocoin-cli",
+        "kiwame",
+        "mfme-cli",
+        "prep-hamster",
+        "uptime-kuma-cli"
+      ]
+    },
+    {
+      "name": "@typescript/native-preview",
+      "repoCount": 11,
+      "repos": [
+        "9router-cli",
+        "beeminder-cli",
+        "coincheck-cli",
+        "devin-cli",
+        "freshrss-cli",
+        "gmocoin-cli",
+        "image-review",
+        "mf2actual",
+        "mfme-cli",
+        "prep-hamster",
+        "uptime-kuma-cli"
+      ]
+    },
+    {
+      "name": "react",
+      "repoCount": 11,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "fuda",
+        "karakeep-advanced",
+        "memoleaf",
+        "mottainai",
+        "next13-prisma-nextauth",
+        "pomo-tree",
+        "prep-hamster",
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "@types/react",
+      "repoCount": 10,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "fuda",
+        "karakeep-advanced",
+        "memoleaf",
+        "mottainai",
+        "next13-prisma-nextauth",
+        "pomo-tree",
+        "prep-hamster",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "react-dom",
+      "repoCount": 10,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "fuda",
+        "karakeep-advanced",
+        "memoleaf",
+        "next13-prisma-nextauth",
+        "pomo-tree",
+        "prep-hamster",
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "@types/node",
+      "repoCount": 9,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "kaneo-cli",
+        "memoleaf",
+        "mottainai",
+        "next13-prisma-nextauth",
+        "one-factor",
+        "seien",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "zod",
+      "repoCount": 9,
+      "repos": [
+        "biome-monorepo-test",
+        "fuda",
+        "kaneo-cli",
+        "kiwame",
+        "memoleaf",
+        "mottainai",
+        "next13-prisma-nextauth",
+        "prep-hamster",
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@types/react-dom",
+      "repoCount": 8,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "fuda",
+        "karakeep-advanced",
+        "memoleaf",
+        "next13-prisma-nextauth",
+        "pomo-tree",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "hono",
+      "repoCount": 8,
+      "repos": [
+        "akapen",
+        "cctr",
+        "ccx",
+        "fuda",
+        "kiwame",
+        "mottainai",
+        "prep-hamster",
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "prettier",
+      "repoCount": 8,
+      "repos": [
+        "aki",
+        "kintoneUtil",
+        "memoleaf",
+        "next13-prisma-nextauth",
+        "one-factor",
+        "profile.takashiaihara.site",
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "eslint",
+      "repoCount": 7,
+      "repos": [
+        "aki",
+        "kintoneUtil",
+        "memoleaf",
+        "next13-prisma-nextauth",
+        "one-factor",
+        "profile.takashiaihara.site",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "repoCount": 6,
+      "repos": [
+        "aki",
+        "kintoneUtil",
+        "memoleaf",
+        "one-factor",
+        "profile.takashiaihara.site",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "repoCount": 6,
+      "repos": [
+        "aki",
+        "kintoneUtil",
+        "memoleaf",
+        "one-factor",
+        "profile.takashiaihara.site",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "drizzle-orm",
+      "repoCount": 6,
+      "repos": [
+        "aki",
+        "ccx",
+        "fuda",
+        "mottainai",
+        "prep-hamster",
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@playwright/test",
+      "repoCount": 5,
+      "repos": [
+        "akapen",
+        "fuda",
+        "karakeep-advanced",
+        "memoleaf",
+        "seien"
+      ]
+    },
+    {
+      "name": "@tanstack/react-query",
+      "repoCount": 5,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "fuda",
+        "memoleaf",
+        "mottainai"
+      ]
+    },
+    {
+      "name": "eslint-config-prettier",
+      "repoCount": 5,
+      "repos": [
+        "aki",
+        "kintoneUtil",
+        "memoleaf",
+        "one-factor",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "orval",
+      "repoCount": 5,
+      "repos": [
+        "beeminder-cli",
+        "coderabbit-cli",
+        "devin-cli",
+        "freshrss-cli",
+        "kaneo-cli"
+      ]
+    },
+    {
+      "name": "postcss",
+      "repoCount": 5,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "memoleaf",
+        "next13-prisma-nextauth",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "tailwindcss",
+      "repoCount": 5,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "memoleaf",
+        "next13-prisma-nextauth",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "vitest",
+      "repoCount": 5,
+      "repos": [
+        "akapen",
+        "fuda",
+        "karakeep-advanced",
+        "memoleaf",
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@biomejs/biome",
+      "repoCount": 4,
+      "repos": [
+        "biome-monorepo-test",
+        "karakeep-advanced",
+        "mottainai",
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "autoprefixer",
+      "repoCount": 4,
+      "repos": [
+        "aki",
+        "memoleaf",
+        "next13-prisma-nextauth",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "drizzle-kit",
+      "repoCount": 4,
+      "repos": [
+        "aki",
+        "fuda",
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "eslint-plugin-prettier",
+      "repoCount": 4,
+      "repos": [
+        "aki",
+        "kintoneUtil",
+        "one-factor",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "next",
+      "repoCount": 4,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "playwright",
+      "repoCount": 4,
+      "repos": [
+        "eda",
+        "extension-watch",
+        "mfme-cli",
+        "secure-cookie-viewer"
+      ]
+    },
+    {
+      "name": "turbo",
+      "repoCount": 4,
+      "repos": [
+        "biome-monorepo-test",
+        "memoleaf",
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@babel/core",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "kintoneUtil",
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "repoCount": 3,
+      "repos": [
+        "akapen",
+        "eda",
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@nestjs/cli",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@nestjs/common",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@nestjs/core",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@nestjs/platform-express",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@nestjs/schematics",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@nestjs/testing",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@trpc/client",
+      "repoCount": 3,
+      "repos": [
+        "biome-monorepo-test",
+        "memoleaf",
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@trpc/react-query",
+      "repoCount": 3,
+      "repos": [
+        "biome-monorepo-test",
+        "memoleaf",
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@trpc/server",
+      "repoCount": 3,
+      "repos": [
+        "biome-monorepo-test",
+        "memoleaf",
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@tsconfig/strictest",
+      "repoCount": 3,
+      "repos": [
+        "akapen",
+        "biome-monorepo-test",
+        "fuda"
+      ]
+    },
+    {
+      "name": "@types/express",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "repoCount": 3,
+      "repos": [
+        "fuda",
+        "memoleaf",
+        "pomo-tree"
+      ]
+    },
+    {
+      "name": "eslint-config-next",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "eslint-plugin-import",
+      "repoCount": 3,
+      "repos": [
+        "kintoneUtil",
+        "profile.takashiaihara.site",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "expo",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-status-bar",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "postgres",
+      "repoCount": 3,
+      "repos": [
+        "fuda",
+        "prep-hamster",
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "react-native",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "react-native-safe-area-context",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "react-native-screens",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "reflect-metadata",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "rxjs",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "source-map-support",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "supertest",
+      "repoCount": 3,
+      "repos": [
+        "aki",
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "vite",
+      "repoCount": 3,
+      "repos": [
+        "fuda",
+        "pomo-tree",
+        "seien"
+      ]
+    },
+    {
+      "name": "@babel/preset-env",
+      "repoCount": 2,
+      "repos": [
+        "kintoneUtil",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@babel/preset-typescript",
+      "repoCount": 2,
+      "repos": [
+        "kintoneUtil",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@bufbuild/protobuf",
+      "repoCount": 2,
+      "repos": [
+        "cctr",
+        "ccx"
+      ]
+    },
+    {
+      "name": "@connectrpc/connect",
+      "repoCount": 2,
+      "repos": [
+        "cctr",
+        "ccx"
+      ]
+    },
+    {
+      "name": "@connectrpc/connect-web",
+      "repoCount": 2,
+      "repos": [
+        "cctr",
+        "ccx"
+      ]
+    },
+    {
+      "name": "@expo/vector-icons",
+      "repoCount": 2,
+      "repos": [
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@fontsource/merriweather",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "@ianvs/prettier-plugin-sort-imports",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "@manypkg/cli",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "@nestjs/terminus",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "@next-auth/prisma-adapter",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "@prisma/client",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "@react-native-async-storage/async-storage",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@react-navigation/native",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@swc/cli",
+      "repoCount": 2,
+      "repos": [
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@swc/core",
+      "repoCount": 2,
+      "repos": [
+        "biome-monorepo-test",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@t3-oss/env-nextjs",
+      "repoCount": 2,
+      "repos": [
+        "biome-monorepo-test",
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@tsconfig/bun",
+      "repoCount": 2,
+      "repos": [
+        "akapen",
+        "fuda"
+      ]
+    },
+    {
+      "name": "@types/jest",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "@types/supertest",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "axios",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "eslint-plugin-react",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "expo-camera",
+      "repoCount": 2,
+      "repos": [
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-router",
+      "repoCount": 2,
+      "repos": [
+        "mottainai",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-secure-store",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "fast-xml-parser",
+      "repoCount": 2,
+      "repos": [
+        "mushirase",
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "gatsby",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-plugin-feed",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-plugin-image",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-plugin-manifest",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-plugin-sharp",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-remark-images",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-remark-prismjs",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-remark-responsive-iframe",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-source-filesystem",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-transformer-remark",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "gatsby-transformer-sharp",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "jest",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "next-auth",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "prettier-plugin-packagejson",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "prettier-plugin-tailwindcss",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "prisma",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "next13-prisma-nextauth"
+      ]
+    },
+    {
+      "name": "prismjs",
+      "repoCount": 2,
+      "repos": [
+        "takashi-aihara.info.gatsby",
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "semver",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "mushirase"
+      ]
+    },
+    {
+      "name": "superjson",
+      "repoCount": 2,
+      "repos": [
+        "biome-monorepo-test",
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "ts-jest",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "ts-loader",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "ts-node",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "tsconfig-paths",
+      "repoCount": 2,
+      "repos": [
+        "aki",
+        "one-factor"
+      ]
+    },
+    {
+      "name": "tsx",
+      "repoCount": 2,
+      "repos": [
+        "memoleaf",
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@acme/api",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@acme/auth",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@acme/backend",
+      "repoCount": 1,
+      "repos": [
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "@acme/db",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@acme/eslint-config",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@acme/prettier-config",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@acme/tailwind-config",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@acme/type",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@actual-app/api",
+      "repoCount": 1,
+      "repos": [
+        "mf2actual"
+      ]
+    },
+    {
+      "name": "@akapen/core",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "@akapen/server",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "@akapen/shared",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "@akapen/web",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "@aki/shared",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@astrojs/mdx",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "@astrojs/partytown",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "@astrojs/rss",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "@astrojs/sitemap",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "@babel/plugin-proposal-class-properties",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@babel/preset-react",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@cctr/agent",
+      "repoCount": 1,
+      "repos": [
+        "cctr"
+      ]
+    },
+    {
+      "name": "@cctr/core",
+      "repoCount": 1,
+      "repos": [
+        "cctr"
+      ]
+    },
+    {
+      "name": "@cctr/proto",
+      "repoCount": 1,
+      "repos": [
+        "cctr"
+      ]
+    },
+    {
+      "name": "@ccx/core",
+      "repoCount": 1,
+      "repos": [
+        "ccx"
+      ]
+    },
+    {
+      "name": "@ccx/hub",
+      "repoCount": 1,
+      "repos": [
+        "ccx"
+      ]
+    },
+    {
+      "name": "@ccx/proto",
+      "repoCount": 1,
+      "repos": [
+        "ccx"
+      ]
+    },
+    {
+      "name": "@chakra-ui/next-js",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@chakra-ui/react",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@connectrpc/connect-node",
+      "repoCount": 1,
+      "repos": [
+        "ccx"
+      ]
+    },
+    {
+      "name": "@cybozu/eslint-config",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@dbml/parse",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "@duckdb/node-api",
+      "repoCount": 1,
+      "repos": [
+        "ccx"
+      ]
+    },
+    {
+      "name": "@emotion/react",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@emotion/styled",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@extractus/feed-extractor",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@fontsource-variable/montserrat",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@fontsource/montserrat",
+      "repoCount": 1,
+      "repos": [
+        "takashiaihara.github.io"
+      ]
+    },
+    {
+      "name": "@fuda/core",
+      "repoCount": 1,
+      "repos": [
+        "fuda"
+      ]
+    },
+    {
+      "name": "@fuda/server",
+      "repoCount": 1,
+      "repos": [
+        "fuda"
+      ]
+    },
+    {
+      "name": "@hono/node-server",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@hono/trpc-server",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@hono/valibot-validator",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "@hono/zod-openapi",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@hpcc-js/wasm-graphviz",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "@iconify-json/ant-design",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "@iconify-json/bi",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "@iconify-json/ph",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "@iconify-json/simple-icons",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "@kintone/customize-uploader",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@kintone/dts-gen",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@kintone/plugin-manifest-validator",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@kintone/plugin-packer",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@kintone/plugin-uploader",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@mdx-js/react",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@modelcontextprotocol/client",
+      "repoCount": 1,
+      "repos": [
+        "fuda"
+      ]
+    },
+    {
+      "name": "@modelcontextprotocol/server",
+      "repoCount": 1,
+      "repos": [
+        "fuda"
+      ]
+    },
+    {
+      "name": "@mottainai/shared",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@nestjs/config",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@nestjs/passport",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@nestjs/schedule",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@nestjs/swagger",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@nestjs/throttler",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@nestjs/typeorm",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@packages/shared-constants",
+      "repoCount": 1,
+      "repos": [
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "@packages/shared-schemas",
+      "repoCount": 1,
+      "repos": [
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "@pixiv/three-vrm",
+      "repoCount": 1,
+      "repos": [
+        "seien"
+      ]
+    },
+    {
+      "name": "@prep-hamster/api",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@prep-hamster/api-client",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@prep-hamster/db",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@prep-hamster/jan-api",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@prep-hamster/schema",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@react-icons/all-files",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@react-native-community/datetimepicker",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@react-navigation/bottom-tabs",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@react-navigation/native-stack",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@scalar/hono-api-reference",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@stoplight/prism-cli",
+      "repoCount": 1,
+      "repos": [
+        "beeminder-cli"
+      ]
+    },
+    {
+      "name": "@storybook/addon-essentials",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@storybook/addon-interactions",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@storybook/addon-links",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@storybook/blocks",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@storybook/react",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@storybook/react-webpack5",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@storybook/testing-library",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "@supabase/supabase-js",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@tailwindcss/postcss",
+      "repoCount": 1,
+      "repos": [
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "@tauri-apps/api",
+      "repoCount": 1,
+      "repos": [
+        "pomo-tree"
+      ]
+    },
+    {
+      "name": "@tauri-apps/cli",
+      "repoCount": 1,
+      "repos": [
+        "pomo-tree"
+      ]
+    },
+    {
+      "name": "@tauri-apps/plugin-opener",
+      "repoCount": 1,
+      "repos": [
+        "pomo-tree"
+      ]
+    },
+    {
+      "name": "@testing-library/react",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@tooling/biome",
+      "repoCount": 1,
+      "repos": [
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "@tooling/tsconfig",
+      "repoCount": 1,
+      "repos": [
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "@total-typescript/ts-reset",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "@trpc/next",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@tsuzuri/api",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@tsuzuri/core",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@tsuzuri/db",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@tsuzuri/store",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@types/aes-js",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "@types/better-sqlite3",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@types/classnames",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@types/eslint",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@types/gapi",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@types/inquirer",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@types/jquery",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@types/jquery.timepicker",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@types/moment",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@types/passport-google-oauth20",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@types/passport-jwt",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@types/pg",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@types/pixelmatch",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@types/pngjs",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@types/prettier",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@types/semver",
+      "repoCount": 1,
+      "repos": [
+        "mushirase"
+      ]
+    },
+    {
+      "name": "@types/sweetalert",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "@types/three",
+      "repoCount": 1,
+      "repos": [
+        "seien"
+      ]
+    },
+    {
+      "name": "@types/turndown",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "@types/uuid",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "@vitest/coverage-istanbul",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@vitest/coverage-v8",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "@vitest/ui",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "@wxt-dev/module-react",
+      "repoCount": 1,
+      "repos": [
+        "karakeep-advanced"
+      ]
+    },
+    {
+      "name": "acorn",
+      "repoCount": 1,
+      "repos": [
+        "secure-cookie-viewer"
+      ]
+    },
+    {
+      "name": "acorn-walk",
+      "repoCount": 1,
+      "repos": [
+        "secure-cookie-viewer"
+      ]
+    },
+    {
+      "name": "aes-js",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "astro",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "astro-icon",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "babel-cli",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "babel-loader",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "better-sqlite3",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "chalk",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "citty",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "class-transformer",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "class-validator",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "cli-table3",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "clsx",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "cmdk",
+      "repoCount": 1,
+      "repos": [
+        "karakeep-advanced"
+      ]
+    },
+    {
+      "name": "conf",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "date-fns",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "dotenv",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "dotenv-cli",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "drizzle-zod",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "electron",
+      "repoCount": 1,
+      "repos": [
+        "seien"
+      ]
+    },
+    {
+      "name": "electron-builder",
+      "repoCount": 1,
+      "repos": [
+        "seien"
+      ]
+    },
+    {
+      "name": "electron-vite",
+      "repoCount": 1,
+      "repos": [
+        "seien"
+      ]
+    },
+    {
+      "name": "eslint-config-airbnb",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "eslint-config-airbnb-typescript",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "eslint-config-standard",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "eslint-config-turbo",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "eslint-plugin-astro",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "eslint-plugin-jquery",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "eslint-plugin-jsx-a11y",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "eslint-plugin-node",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "eslint-plugin-promise",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "eslint-plugin-react-hooks",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "eslint-plugin-standard",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "eslint-plugin-storybook",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "expo-constants",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-crypto",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-image",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-image-manipulator",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-image-picker",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-linking",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-system-ui",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "expo-web-browser",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "fast-check",
+      "repoCount": 1,
+      "repos": [
+        "kaneo-cli"
+      ]
+    },
+    {
+      "name": "fork-ts-checker-webpack-plugin",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "framer-motion",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "gatsby-plugin-google-gtag",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "gatsby-plugin-mdx",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "gatsby-plugin-postcss",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "gatsby-plugin-sitemap",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "gatsby-plugin-typegen",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "geist",
+      "repoCount": 1,
+      "repos": [
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "helmet",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "highlight.js",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "html-loader",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "html-webpack-plugin",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "husky",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "hyparquet",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "hyparquet-compressors",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "hyparquet-writer",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "inquirer",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "ioredis",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "jest-extended",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "jose",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "jq-wasm",
+      "repoCount": 1,
+      "repos": [
+        "kaneo-cli"
+      ]
+    },
+    {
+      "name": "jsdom",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "knip",
+      "repoCount": 1,
+      "repos": [
+        "kaneo-cli"
+      ]
+    },
+    {
+      "name": "lucide-react",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "markdown-it",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "marked",
+      "repoCount": 1,
+      "repos": [
+        "kiwame"
+      ]
+    },
+    {
+      "name": "mermaid",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "nestjs-pino",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "npm-check-updates",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "npm-run-all",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "open",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "openapi-fetch",
+      "repoCount": 1,
+      "repos": [
+        "karakeep-advanced"
+      ]
+    },
+    {
+      "name": "openapi-typescript",
+      "repoCount": 1,
+      "repos": [
+        "karakeep-advanced"
+      ]
+    },
+    {
+      "name": "ora",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "oxlint-tsgolint",
+      "repoCount": 1,
+      "repos": [
+        "kaneo-cli"
+      ]
+    },
+    {
+      "name": "p-queue",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "passport",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "passport-apple",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "passport-google-oauth20",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "passport-jwt",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "pg",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "pino-http",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "pino-pretty",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "pixelmatch",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "playwright-test-coverage",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "pngjs",
+      "repoCount": 1,
+      "repos": [
+        "mottainai"
+      ]
+    },
+    {
+      "name": "prettier-plugin-astro",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "prisma-dbml-generator",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "prop-types",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "puppeteer",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "react-hook-form",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    },
+    {
+      "name": "react-markdown",
+      "repoCount": 1,
+      "repos": [
+        "fuda"
+      ]
+    },
+    {
+      "name": "react-native-gesture-handler",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "react-native-get-random-values",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "react-native-reanimated",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "react-native-web",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "react-native-worklets",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "react-twitter-embed",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "remark-breaks",
+      "repoCount": 1,
+      "repos": [
+        "fuda"
+      ]
+    },
+    {
+      "name": "remark-gfm",
+      "repoCount": 1,
+      "repos": [
+        "fuda"
+      ]
+    },
+    {
+      "name": "rimraf",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "selenium-webdriver",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "server-only",
+      "repoCount": 1,
+      "repos": [
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "sharp",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "socket.io",
+      "repoCount": 1,
+      "repos": [
+        "uptime-kuma-cli"
+      ]
+    },
+    {
+      "name": "socket.io-client",
+      "repoCount": 1,
+      "repos": [
+        "uptime-kuma-cli"
+      ]
+    },
+    {
+      "name": "storybook",
+      "repoCount": 1,
+      "repos": [
+        "takashi-aihara.info.gatsby"
+      ]
+    },
+    {
+      "name": "supabase",
+      "repoCount": 1,
+      "repos": [
+        "prep-hamster"
+      ]
+    },
+    {
+      "name": "tailwind-merge",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "three",
+      "repoCount": 1,
+      "repos": [
+        "seien"
+      ]
+    },
+    {
+      "name": "turndown",
+      "repoCount": 1,
+      "repos": [
+        "tsuzuri"
+      ]
+    },
+    {
+      "name": "typeorm",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "unplugin-swc",
+      "repoCount": 1,
+      "repos": [
+        "biome-monorepo-test"
+      ]
+    },
+    {
+      "name": "uuid",
+      "repoCount": 1,
+      "repos": [
+        "aki"
+      ]
+    },
+    {
+      "name": "valibot",
+      "repoCount": 1,
+      "repos": [
+        "akapen"
+      ]
+    },
+    {
+      "name": "vercel",
+      "repoCount": 1,
+      "repos": [
+        "profile.takashiaihara.site"
+      ]
+    },
+    {
+      "name": "webpack",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "webpack-cli",
+      "repoCount": 1,
+      "repos": [
+        "kintoneUtil"
+      ]
+    },
+    {
+      "name": "wxt",
+      "repoCount": 1,
+      "repos": [
+        "karakeep-advanced"
+      ]
+    },
+    {
+      "name": "yaml",
+      "repoCount": 1,
+      "repos": [
+        "devin-cli"
+      ]
+    },
+    {
+      "name": "zod-prisma-types",
+      "repoCount": 1,
+      "repos": [
+        "memoleaf"
+      ]
+    }
+  ]
+}

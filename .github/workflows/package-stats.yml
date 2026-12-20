@@ -1,0 +1,68 @@
+name: Update package stats
+
+on:
+  schedule:
+    # Mondays 04:23 UTC (~13:23 JST)
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: package-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.stats.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # workflow_dispatch can target any ref; always collect from main.
+          ref: main
+
+      # Pinned to the v2 commit: this job holds contents:write credentials.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+
+      - name: Collect package stats
+        env:
+          # Falls back to the built-in token when the PAT secret is unset;
+          # public repo data only needs any authenticated token for rate
+          # limits. The secret cannot be named GITHUB_* (reserved prefix).
+          PACKAGE_STATS_TOKEN: ${{ secrets.PACKAGE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: bun run scripts/collect-package-stats.ts
+
+      - name: Commit updated stats
+        id: stats
+        run: |
+          git add src/data/package-stats.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "chore: refresh package stats"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  # Pushes made with GITHUB_TOKEN do not trigger other workflows, so the
+  # deploy is dispatched explicitly from a job that never checks out code
+  # and holds only actions: write.
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Trigger deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml -R TakashiAihara/profile.takashiaihara.site --ref main
