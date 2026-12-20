@@ -54,7 +54,7 @@ const singleRepo = stats.packages.filter((p) => p.repoCount === 1).length;
   </table>
   <p>
     Detected from root lockfiles. <code>bun test</code> appears in scripts of{" "}
-    {flagCount("bun-test")} repos, <code>bun workspaces</code> in{" "}
+    {flagCount("bun-test")} repos, a <code>workspaces</code> field in{" "}
     {flagCount("workspaces")}, and <code>bun build</code> /{" "}
     <code>--compile</code> in {flagCount("bun-build")}.
   </p>

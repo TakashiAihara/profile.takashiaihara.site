@@ -117,7 +117,7 @@ async function listPublicRepos(token: string): Promise<Repo[]> {
 
 type Tree = {
   truncated: boolean;
-  tree: { path: string; type: string; sha: string }[];
+  tree: { path: string; type: string; mode: string; sha: string }[];
 };
 
 function isPackageJson(path: string): boolean {
@@ -190,9 +190,10 @@ async function tarballPackageJsons(
   try {
     const tgz = join(dir, "repo.tar.gz");
     await Bun.write(tgz, await res.arrayBuffer());
-    const patterns = ["*/package.json", ...LOCKFILES.map((f) => `*/${f}`)];
+    // Extract everything: wildcard patterns for absent lockfiles make GNU tar
+    // exit non-zero even when the wanted files were extracted.
     const proc = Bun.spawnSync({
-      cmd: ["tar", "-xzf", tgz, "-C", dir, "--wildcards", ...patterns],
+      cmd: ["tar", "-xzf", tgz, "-C", dir],
       stderr: "pipe",
     });
     if (proc.exitCode !== 0) {
@@ -274,7 +275,10 @@ async function collectRepo(
     let pkgJsons: PackageJson[];
     if (!tree.truncated) {
       const blobs = tree.tree.filter(
-        (t) => t.type === "blob" && isPackageJson(t.path),
+        (t) =>
+          t.type === "blob" &&
+          t.mode !== "120000" &&
+          isPackageJson(t.path),
       );
       pkgJsons = await Promise.all(
         blobs.map(async (b) =>
