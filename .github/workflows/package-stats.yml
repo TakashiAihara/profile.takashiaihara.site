@@ -32,8 +32,9 @@ jobs:
       - name: Collect package stats
         env:
           # Falls back to the built-in token when the PAT secret is unset;
-          # public repo data only needs any authenticated token for rate limits.
-          GITHUB_STATS_TOKEN: ${{ secrets.GITHUB_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          # public repo data only needs any authenticated token for rate
+          # limits. The secret cannot be named GITHUB_* (reserved prefix).
+          PACKAGE_STATS_TOKEN: ${{ secrets.PACKAGE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: bun run scripts/collect-package-stats.ts
 
       - name: Commit updated stats

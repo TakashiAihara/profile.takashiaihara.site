@@ -8,9 +8,10 @@
  *   bun run scripts/collect-package-stats.ts --dry-run  # print a summary only
  *   bun run scripts/collect-package-stats.ts --since 2025-06-01
  *
- * Token resolution: $GITHUB_STATS_TOKEN first (fine-grained PAT with Public
- * Repositories read-only + Contents read, stored as the GITHUB_STATS_TOKEN
- * Actions secret), then `gh auth token` for local runs.
+ * Token resolution: $PACKAGE_STATS_TOKEN first (fine-grained PAT with Public
+ * Repositories read-only + Contents read, stored as the PACKAGE_STATS_TOKEN
+ * Actions secret — secret names may not start with GITHUB_), then
+ * `gh auth token` for local runs.
  */
 
 import {
@@ -87,7 +88,7 @@ const cutoff =
   new Date(Date.now() - ACTIVE_DAYS * 864e5).toISOString().slice(0, 10);
 
 async function resolveToken(): Promise<string> {
-  if (process.env.GITHUB_STATS_TOKEN) return process.env.GITHUB_STATS_TOKEN;
+  if (process.env.PACKAGE_STATS_TOKEN) return process.env.PACKAGE_STATS_TOKEN;
   const proc = Bun.spawnSync({
     cmd: ["gh", "auth", "token"],
     stdout: "pipe",
@@ -95,7 +96,9 @@ async function resolveToken(): Promise<string> {
   });
   const token = new TextDecoder().decode(proc.stdout).trim();
   if (proc.exitCode !== 0 || !token) {
-    throw new Error("no token: set GITHUB_STATS_TOKEN or run `gh auth login`");
+    throw new Error(
+      "no token: set PACKAGE_STATS_TOKEN or run `gh auth login`",
+    );
   }
   return token;
 }
@@ -283,7 +286,16 @@ async function tarballPackageJsons(
       const listFile = join(dir, "members.txt");
       await Bun.write(listFile, `${wanted.join("\n")}\n`);
       const proc = Bun.spawnSync({
-        cmd: ["tar", "-xzf", tgz, "-C", dir, "-T", listFile],
+        cmd: [
+          "tar",
+          "-xzf",
+          tgz,
+          "-C",
+          dir,
+          "-T",
+          listFile,
+          "--verbatim-files-from",
+        ],
         stderr: "pipe",
       });
       if (proc.exitCode !== 0) {
