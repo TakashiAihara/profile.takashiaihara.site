@@ -69,11 +69,13 @@ const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const sinceIdx = args.indexOf("--since");
 const sinceOverride = sinceIdx >= 0 ? args[sinceIdx + 1] : undefined;
+const today = new Date().toISOString().slice(0, 10);
 if (
   sinceIdx >= 0 &&
   (!sinceOverride ||
     !/^\d{4}-\d{2}-\d{2}$/.test(sinceOverride) ||
-    Number.isNaN(Date.parse(`${sinceOverride}T00:00:00Z`)))
+    Number.isNaN(Date.parse(`${sinceOverride}T00:00:00Z`)) ||
+    sinceOverride > today)
 ) {
   console.error(
     `invalid --since value: ${sinceOverride ?? "(missing)"} — expected YYYY-MM-DD`,
@@ -157,20 +159,20 @@ function packageManagerOf(lockfiles: string[]): string {
   return "none";
 }
 
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+const recordKeys = (v: unknown): string[] =>
+  isRecord(v) ? Object.keys(v) : [];
+
 function parsePackageJson(raw: string, path: string): PackageJson {
-  const pkg = JSON.parse(raw) as Record<string, unknown>;
-  const deps = Object.keys(
-    (pkg.dependencies ?? {}) as Record<string, unknown>,
-  );
-  const optDeps = Object.keys(
-    (pkg.optionalDependencies ?? {}) as Record<string, unknown>,
-  );
-  const devDeps = Object.keys(
-    (pkg.devDependencies ?? {}) as Record<string, unknown>,
-  );
-  const scripts = Object.values(
-    (pkg.scripts ?? {}) as Record<string, unknown>,
-  ).filter((v): v is string => typeof v === "string");
+  const pkg: unknown = JSON.parse(raw);
+  if (!isRecord(pkg)) throw new Error("package.json is not an object");
+  const deps = recordKeys(pkg.dependencies);
+  const optDeps = recordKeys(pkg.optionalDependencies);
+  const devDeps = recordKeys(pkg.devDependencies);
+  const scripts = Object.values(isRecord(pkg.scripts) ? pkg.scripts : {})
+    .filter((v): v is string => typeof v === "string");
   return {
     path,
     deps: [...new Set([...deps, ...optDeps])].sort(),
@@ -353,7 +355,7 @@ function repoFlags(pkgJsons: PackageJson[]): string[] {
 
 async function collectRepo(
   token: string,
-  repo: Repo,
+  repo: Repo & { pushed_at: string },
 ): Promise<RepoStats> {
   const base: RepoStats = {
     name: repo.name,
@@ -488,10 +490,16 @@ async function main() {
     .sort((a, b) => b.repoCount - a.repoCount || a.name.localeCompare(b.name));
 
   const sinceDays = sinceOverride
-    ? Math.round((Date.now() - Date.parse(`${cutoff}T00:00:00Z`)) / 864e5)
+    ? Math.max(
+        1,
+        Math.round(
+          (Date.now() - Date.parse(`${cutoff}T00:00:00Z`)) / 864e5,
+        ),
+      )
     : NaN;
-  const activeDays =
-    Number.isFinite(sinceDays) && sinceDays > 0 ? sinceDays : ACTIVE_DAYS;
+  const activeDays = Number.isFinite(sinceDays)
+    ? sinceDays
+    : ACTIVE_DAYS;
 
   const data = {
     generatedAt: new Date().toISOString(),

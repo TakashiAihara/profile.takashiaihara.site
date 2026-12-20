@@ -22,6 +22,9 @@ jobs:
       changed: ${{ steps.stats.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # workflow_dispatch can target any ref; always collect from main.
+          ref: main
 
       # Pinned to the v2 commit: this job holds contents:write credentials.
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
@@ -61,4 +64,4 @@ jobs:
       - name: Trigger deploy
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy.yml -R TakashiAihara/profile.takashiaihara.site
+        run: gh workflow run deploy.yml -R TakashiAihara/profile.takashiaihara.site --ref main

@@ -5,14 +5,13 @@ import stats from "../data/package-stats.json";
 const REPO_COUNT = stats.totals.reposWithPackageJson;
 const MIN_REPOS = 2;
 const TOP_N = 60;
-const items = stats.packages
-  .filter((p) => p.repoCount >= MIN_REPOS)
-  .slice(0, TOP_N);
+const qualifying = stats.packages.filter((p) => p.repoCount >= MIN_REPOS);
+const items = qualifying.slice(0, TOP_N);
 const maxCount = stats.packages[0]?.repoCount ?? 1;
 const pct = (n: number) => `${Math.round((n / REPO_COUNT) * 100)}%`;
 const shown = items.length;
-const rest =
-  stats.packages.filter((p) => p.repoCount >= MIN_REPOS).length - shown;
+const rest = qualifying.length - shown;
+const hiddenMax = qualifying[shown]?.repoCount ?? MIN_REPOS;
 
 const pmEntries = Object.entries(stats.packageManagers).sort(
   (a, b) => (b[1] as number) - (a[1] as number),
@@ -81,8 +80,7 @@ const singleRepo = stats.packages.filter((p) => p.repoCount === 1).length;
   </ul>
   {rest > 0 && (
     <p>
-      …and {rest} more packages used by {MIN_REPOS}–{items[items.length - 1]?.repoCount ?? MIN_REPOS}{" "}
-      repos each.
+      …and {rest} more packages used by {hiddenMax} or fewer repos each.
     </p>
   )}
   {singleRepo > 0 && (
