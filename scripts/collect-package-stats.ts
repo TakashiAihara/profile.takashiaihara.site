@@ -34,7 +34,7 @@ type Repo = {
   private: boolean;
   fork: boolean;
   archived: boolean;
-  pushed_at: string;
+  pushed_at: string | null;
   default_branch: string;
 };
 
@@ -322,10 +322,11 @@ async function pool<T, R>(
 async function main() {
   const token = await resolveToken();
   const repos = (await listPublicRepos(token)).filter(
-    (r) =>
+    (r): r is Repo & { pushed_at: string } =>
       !r.private &&
       !r.fork &&
       !r.archived &&
+      r.pushed_at !== null &&
       r.pushed_at.slice(0, 10) >= cutoff,
   );
   console.error(
@@ -361,10 +362,16 @@ async function main() {
     }))
     .sort((a, b) => b.repoCount - a.repoCount || a.name.localeCompare(b.name));
 
+  const sinceDays = sinceOverride
+    ? Math.round((Date.now() - Date.parse(`${cutoff}T00:00:00Z`)) / 864e5)
+    : NaN;
+  const activeDays =
+    Number.isFinite(sinceDays) && sinceDays > 0 ? sinceDays : ACTIVE_DAYS;
+
   const data = {
     generatedAt: new Date().toISOString(),
     owner: OWNER,
-    window: { activeDays: ACTIVE_DAYS, since: cutoff },
+    window: { activeDays, since: cutoff },
     totals: {
       reposListed: repos.length,
       reposWithPackageJson: withPkg.length,
