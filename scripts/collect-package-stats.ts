@@ -69,6 +69,17 @@ const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const sinceIdx = args.indexOf("--since");
 const sinceOverride = sinceIdx >= 0 ? args[sinceIdx + 1] : undefined;
+if (
+  sinceIdx >= 0 &&
+  (!sinceOverride ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(sinceOverride) ||
+    Number.isNaN(Date.parse(`${sinceOverride}T00:00:00Z`)))
+) {
+  console.error(
+    `invalid --since value: ${sinceOverride ?? "(missing)"} — expected YYYY-MM-DD`,
+  );
+  process.exit(1);
+}
 const cutoff =
   sinceOverride ??
   new Date(Date.now() - ACTIVE_DAYS * 864e5).toISOString().slice(0, 10);
@@ -209,8 +220,11 @@ async function fetchPackageJson(
   sha: string,
   path: string,
 ): Promise<PackageJson | null> {
+  // API errors propagate so the repo is recorded as errored and counted by
+  // the fatal check; only a malformed manifest is skipped.
+  const raw = await blobText(token, repoName, sha);
   try {
-    return parsePackageJson(await blobText(token, repoName, sha), path);
+    return parsePackageJson(raw, path);
   } catch (e) {
     console.error(
       `skip ${repoName}:${path}: ${e instanceof Error ? e.message : String(e)}`,
@@ -236,17 +250,45 @@ async function tarballPackageJsons(
   const dir = mkdtempSync(join(tmpdir(), "pkgstats-"));
   try {
     const tgz = join(dir, "repo.tar.gz");
-    await Bun.write(tgz, await res.arrayBuffer());
-    // Extract everything: wildcard patterns for absent lockfiles make GNU tar
-    // exit non-zero even when the wanted files were extracted.
-    const proc = Bun.spawnSync({
-      cmd: ["tar", "-xzf", tgz, "-C", dir],
+    await Bun.write(tgz, res);
+    // List members first, then extract only the package.json files and root
+    // lockfiles by exact name: wildcard patterns that match nothing make GNU
+    // tar exit non-zero, and these repos are large enough that a full extract
+    // is wasteful.
+    const list = Bun.spawnSync({
+      cmd: ["tar", "-tzf", tgz],
+      stdout: "pipe",
       stderr: "pipe",
     });
-    if (proc.exitCode !== 0) {
+    if (list.exitCode !== 0) {
       throw new Error(
-        `tar extract failed: ${new TextDecoder().decode(proc.stderr).slice(0, 200)}`,
+        `tar list failed: ${new TextDecoder().decode(list.stderr).slice(0, 200)}`,
       );
+    }
+    const wanted = new TextDecoder()
+      .decode(list.stdout)
+      .split("\n")
+      .filter((m) => {
+        const rel = m.slice(m.indexOf("/") + 1);
+        return (
+          rel === "package.json" ||
+          rel.endsWith("/package.json") ||
+          (!rel.includes("/") &&
+            (LOCKFILES as readonly string[]).includes(rel))
+        );
+      });
+    if (wanted.length > 0) {
+      const listFile = join(dir, "members.txt");
+      await Bun.write(listFile, `${wanted.join("\n")}\n`);
+      const proc = Bun.spawnSync({
+        cmd: ["tar", "-xzf", tgz, "-C", dir, "-T", listFile],
+        stderr: "pipe",
+      });
+      if (proc.exitCode !== 0) {
+        throw new Error(
+          `tar extract failed: ${new TextDecoder().decode(proc.stderr).slice(0, 200)}`,
+        );
+      }
     }
     const topDir = readdirSync(dir).find((e) =>
       statSync(join(dir, e)).isDirectory(),
@@ -403,11 +445,26 @@ async function main() {
   const withPkg = results.filter((r) => r.packageJsonCount > 0);
   const errored = results.filter((r) => r.error);
   const noPkg = results.filter((r) => !r.error && r.packageJsonCount === 0);
-  // A systemic failure (rate limit, auth) must not overwrite good data with
-  // a partial snapshot; a few isolated repo errors are still recorded.
+
+  let prevData: Record<string, unknown> | null = null;
+  try {
+    prevData = JSON.parse(readFileSync(OUT, "utf8")) as Record<
+      string,
+      unknown
+    >;
+  } catch {
+    // first run or unreadable file
+  }
+  const prevReposListed =
+    (prevData?.totals as { reposListed?: number } | undefined)
+      ?.reposListed ?? 0;
+  // A systemic failure (rate limit, auth, bad filter) must not overwrite
+  // good data with an empty or partial snapshot; a few isolated repo
+  // errors are still recorded in the output.
   const fatal =
-    repos.length > 0 &&
-    (withPkg.length === 0 || errored.length * 5 > repos.length);
+    (repos.length === 0 && prevReposListed > 0) ||
+    (repos.length > 0 &&
+      (withPkg.length === 0 || errored.length * 5 > repos.length));
 
   const packageRepos = new Map<string, Set<string>>();
   const pmCounts = new Map<string, number>();
@@ -470,11 +527,7 @@ async function main() {
   // unchanged, so the weekly job produces no diff (and skips the deploy)
   // on identical stats. `since` is derived from the run date and would
   // otherwise change the file every day.
-  try {
-    const prev = JSON.parse(readFileSync(OUT, "utf8")) as Record<
-      string,
-      unknown
-    >;
+  if (prevData) {
     const normalize = (o: Record<string, unknown>) => {
       const { generatedAt: _ts, window, ...rest } = o;
       const { since: _since, ...w } = (window ?? {}) as Record<
@@ -483,14 +536,12 @@ async function main() {
       >;
       return JSON.stringify({ ...rest, window: w });
     };
-    if (normalize(data) === normalize(prev)) {
-      data.generatedAt = prev.generatedAt as string;
-      const prevSince = (prev.window as { since?: string } | undefined)
+    if (normalize(data) === normalize(prevData)) {
+      data.generatedAt = prevData.generatedAt as string;
+      const prevSince = (prevData.window as { since?: string } | undefined)
         ?.since;
       if (prevSince) data.window.since = prevSince;
     }
-  } catch {
-    // first run or unreadable file: keep the fresh timestamp
   }
 
   if (dryRun) {
