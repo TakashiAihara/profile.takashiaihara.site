@@ -1,0 +1,43 @@
+name: Update package stats
+
+on:
+  schedule:
+    # Mondays 04:23 UTC (~13:23 JST)
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: package-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Collect package stats
+        env:
+          # Fine-grained PAT: Public Repositories (read-only) + Contents read.
+          # secrets.GITHUB_TOKEN may also work for public data; switch the
+          # value below to test that and drop the PAT entirely.
+          GITHUB_STATS_TOKEN: ${{ secrets.GITHUB_STATS_TOKEN }}
+        run: bun run scripts/collect-package-stats.ts
+
+      - name: Commit updated stats
+        run: |
+          git add src/data/package-stats.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "chore: refresh package stats"
+          git push

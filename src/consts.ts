@@ -70,6 +70,11 @@ export const HEADER_CONTENT_SETTINGS = [
     activeIcon: "ph:flow-arrow-fill",
   },
   {
+    name: "stack",
+    icon: "ph:stack-light",
+    activeIcon: "ph:stack-fill",
+  },
+  {
     name: "blog",
     icon: "ph:book",
     activeIcon: "ph:book-fill",
