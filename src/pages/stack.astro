@@ -79,10 +79,16 @@ const singleRepo = stats.packages.filter((p) => p.repoCount === 1).length;
       </li>
     ))}
   </ul>
-  {rest > 0 && items.length > 0 && (
+  {rest > 0 && (
     <p>
       …and {rest} more packages used by {MIN_REPOS}–{items[items.length - 1]?.repoCount ?? MIN_REPOS}{" "}
-      repos each, plus {singleRepo} used in a single repository.
+      repos each.
+    </p>
+  )}
+  {singleRepo > 0 && (
+    <p>
+      {singleRepo} {singleRepo === 1 ? "package appears" : "packages appear"} in
+      a single repository.
     </p>
   )}
 

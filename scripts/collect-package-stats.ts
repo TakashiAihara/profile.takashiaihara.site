@@ -13,7 +13,14 @@
  * Actions secret), then `gh auth token` for local runs.
  */
 
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import {
+  lstatSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 
@@ -174,15 +181,54 @@ async function blobText(
 }
 
 /**
+ * Resolve the default branch to a commit SHA. Branch names may contain `/`
+ * (e.g. release/1.0) or `#`, which break naive URL interpolation, so go
+ * through the matching-refs endpoint and match the exact ref.
+ */
+async function resolveCommitSha(
+  token: string,
+  repo: Repo,
+): Promise<string> {
+  const branch = repo.default_branch;
+  // git allows % and # in ref names; escape them for the URL path. `/` is
+  // left intact because the ref path is hierarchical.
+  const enc = branch.replace(/%/g, "%25").replace(/#/g, "%23");
+  const refs = await api<{ ref: string; object: { sha: string } }[]>(
+    token,
+    `/repos/${OWNER}/${repo.name}/git/matching-refs/heads/${enc}`,
+  );
+  const exact = refs.find((r) => r.ref === `refs/heads/${branch}`);
+  if (!exact) throw new Error(`default branch ${branch} not found`);
+  return exact.object.sha;
+}
+
+async function fetchPackageJson(
+  token: string,
+  repoName: string,
+  sha: string,
+  path: string,
+): Promise<PackageJson | null> {
+  try {
+    return parsePackageJson(await blobText(token, repoName, sha), path);
+  } catch (e) {
+    console.error(
+      `skip ${repoName}:${path}: ${e instanceof Error ? e.message : String(e)}`,
+    );
+    return null;
+  }
+}
+
+/**
  * Fallback for repos whose git tree is too large for the recursive trees API:
  * download the tarball and extract only package.json / lockfile paths.
  */
 async function tarballPackageJsons(
   token: string,
-  repo: Repo,
+  repoName: string,
+  ref: string,
 ): Promise<{ pkgJsons: PackageJson[]; lockfiles: string[] }> {
   const res = await fetch(
-    `https://api.github.com/repos/${OWNER}/${repo.name}/tarball/${repo.default_branch}`,
+    `https://api.github.com/repos/${OWNER}/${repoName}/tarball/${ref}`,
     { headers: apiHeaders(token) },
   );
   if (!res.ok) throw new Error(`tarball -> ${res.status}`);
@@ -211,14 +257,22 @@ async function tarballPackageJsons(
       const walk = (d: string) => {
         for (const entry of readdirSync(d)) {
           const p = join(d, entry);
-          if (statSync(p).isDirectory()) {
+          // lstat so committed symlinks are skipped instead of followed
+          const st = lstatSync(p);
+          if (st.isDirectory()) {
             walk(p);
-          } else {
+          } else if (st.isFile()) {
             const rel = relative(root, p);
             if (entry === "package.json") {
-              pkgJsons.push(
-                parsePackageJson(readFileSync(p, "utf8"), rel),
-              );
+              try {
+                pkgJsons.push(
+                  parsePackageJson(readFileSync(p, "utf8"), rel),
+                );
+              } catch (e) {
+                console.error(
+                  `skip ${repoName}:${rel}: ${e instanceof Error ? e.message : String(e)}`,
+                );
+              }
             } else if (
               !rel.includes("/") &&
               (LOCKFILES as readonly string[]).includes(entry)
@@ -265,9 +319,10 @@ async function collectRepo(
     flags: [],
   };
   try {
+    const commitSha = await resolveCommitSha(token, repo);
     const tree = await api<Tree>(
       token,
-      `/repos/${OWNER}/${repo.name}/git/trees/${repo.default_branch}?recursive=1`,
+      `/repos/${OWNER}/${repo.name}/git/trees/${commitSha}?recursive=1`,
     );
     const paths = tree.tree.map((t) => t.path);
     base.lockfiles = rootLockfiles(paths);
@@ -280,13 +335,15 @@ async function collectRepo(
           t.mode !== "120000" &&
           isPackageJson(t.path),
       );
-      pkgJsons = await Promise.all(
-        blobs.map(async (b) =>
-          parsePackageJson(await blobText(token, repo.name, b.sha), b.path),
-        ),
-      );
+      pkgJsons = (
+        await Promise.all(
+          blobs.map((b) =>
+            fetchPackageJson(token, repo.name, b.sha, b.path),
+          ),
+        )
+      ).filter((p): p is PackageJson => p !== null);
     } else {
-      const fb = await tarballPackageJsons(token, repo);
+      const fb = await tarballPackageJsons(token, repo.name, commitSha);
       pkgJsons = fb.pkgJsons;
       base.lockfiles = fb.lockfiles;
     }
@@ -401,6 +458,22 @@ async function main() {
       .sort((a, b) => a.name.localeCompare(b.name)),
     packages,
   };
+
+  // Keep generatedAt stable when the collected data is unchanged, so the
+  // weekly job produces no diff (and skips the deploy) on identical stats.
+  try {
+    const prev = JSON.parse(readFileSync(OUT, "utf8")) as Record<
+      string,
+      unknown
+    >;
+    const { generatedAt: _prevTs, ...prevRest } = prev;
+    const { generatedAt: _newTs, ...newRest } = data;
+    if (JSON.stringify(newRest) === JSON.stringify(prevRest)) {
+      data.generatedAt = prev.generatedAt as string;
+    }
+  } catch {
+    // first run or unreadable file: keep the fresh timestamp
+  }
 
   if (dryRun) {
     console.log(JSON.stringify(data, null, 2));
