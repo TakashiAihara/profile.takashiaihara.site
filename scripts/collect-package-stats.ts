@@ -28,6 +28,7 @@ const OWNER = process.env.GITHUB_STATS_OWNER ?? "TakashiAihara";
 const ACTIVE_DAYS = Number(process.env.GITHUB_STATS_ACTIVE_DAYS ?? "183");
 const OUT = "src/data/package-stats.json";
 const CONCURRENCY = 8;
+const BLOB_CONCURRENCY = 4;
 const LOCKFILES = [
   "bun.lock",
   "bun.lockb",
@@ -284,7 +285,10 @@ async function tarballPackageJsons(
       };
       walk(root);
     }
-    return { pkgJsons, lockfiles: [...lockfiles] };
+    return {
+      pkgJsons,
+      lockfiles: LOCKFILES.filter((f) => lockfiles.has(f)),
+    };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -336,10 +340,8 @@ async function collectRepo(
           isPackageJson(t.path),
       );
       pkgJsons = (
-        await Promise.all(
-          blobs.map((b) =>
-            fetchPackageJson(token, repo.name, b.sha, b.path),
-          ),
+        await pool(blobs, BLOB_CONCURRENCY, (b) =>
+          fetchPackageJson(token, repo.name, b.sha, b.path),
         )
       ).filter((p): p is PackageJson => p !== null);
     } else {
@@ -401,6 +403,11 @@ async function main() {
   const withPkg = results.filter((r) => r.packageJsonCount > 0);
   const errored = results.filter((r) => r.error);
   const noPkg = results.filter((r) => !r.error && r.packageJsonCount === 0);
+  // A systemic failure (rate limit, auth) must not overwrite good data with
+  // a partial snapshot; a few isolated repo errors are still recorded.
+  const fatal =
+    repos.length > 0 &&
+    (withPkg.length === 0 || errored.length * 5 > repos.length);
 
   const packageRepos = new Map<string, Set<string>>();
   const pmCounts = new Map<string, number>();
@@ -459,17 +466,28 @@ async function main() {
     packages,
   };
 
-  // Keep generatedAt stable when the collected data is unchanged, so the
-  // weekly job produces no diff (and skips the deploy) on identical stats.
+  // Keep generatedAt and window.since stable when the collected data is
+  // unchanged, so the weekly job produces no diff (and skips the deploy)
+  // on identical stats. `since` is derived from the run date and would
+  // otherwise change the file every day.
   try {
     const prev = JSON.parse(readFileSync(OUT, "utf8")) as Record<
       string,
       unknown
     >;
-    const { generatedAt: _prevTs, ...prevRest } = prev;
-    const { generatedAt: _newTs, ...newRest } = data;
-    if (JSON.stringify(newRest) === JSON.stringify(prevRest)) {
+    const normalize = (o: Record<string, unknown>) => {
+      const { generatedAt: _ts, window, ...rest } = o;
+      const { since: _since, ...w } = (window ?? {}) as Record<
+        string,
+        unknown
+      >;
+      return JSON.stringify({ ...rest, window: w });
+    };
+    if (normalize(data) === normalize(prev)) {
       data.generatedAt = prev.generatedAt as string;
+      const prevSince = (prev.window as { since?: string } | undefined)
+        ?.since;
+      if (prevSince) data.window.since = prevSince;
     }
   } catch {
     // first run or unreadable file: keep the fresh timestamp
@@ -478,6 +496,13 @@ async function main() {
   if (dryRun) {
     console.log(JSON.stringify(data, null, 2));
   } else {
+    if (fatal) {
+      console.error(
+        `aborting: ${errored.length}/${repos.length} repos failed, ` +
+          `${withPkg.length} have package.json — keeping previous ${OUT}`,
+      );
+      process.exit(1);
+    }
     await Bun.write(OUT, `${JSON.stringify(data, null, 2)}\n`);
     console.error(`wrote ${OUT}`);
   }

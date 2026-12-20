@@ -6,9 +6,7 @@ on:
     - cron: "23 4 * * 1"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  actions: write
+permissions: {}
 
 concurrency:
   group: package-stats
@@ -18,10 +16,15 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.stats.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
 
-      - uses: oven-sh/setup-bun@v2
+      # Pinned to the v2 commit: this job holds contents:write credentials.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
 
       - name: Collect package stats
         env:
@@ -44,10 +47,18 @@ jobs:
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so the
-      # deploy is dispatched explicitly. Skipped when stats did not change.
+  # Pushes made with GITHUB_TOKEN do not trigger other workflows, so the
+  # deploy is dispatched explicitly from a job that never checks out code
+  # and holds only actions: write.
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
       - name: Trigger deploy
-        if: steps.stats.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy.yml
+        run: gh workflow run deploy.yml -R TakashiAihara/profile.takashiaihara.site
