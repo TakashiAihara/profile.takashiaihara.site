@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T10:35:56.975Z",
+  "generatedAt": "2026-12-21T12:00:35.249Z",
   "owner": "TakashiAihara",
   "window": {
     "activeDays": 183,
-    "since": "2026-06-20"
+    "since": "2026-06-21"
   },
   "totals": {
     "reposListed": 50,
@@ -605,7 +605,7 @@
     },
     {
       "name": "herdr-plugins",
-      "pushedAt": "2026-12-17T15:54:27Z",
+      "pushedAt": "2026-12-21T05:27:04Z",
       "packageJsonCount": 0,
       "lockfiles": [],
       "packageManagers": [
@@ -1132,7 +1132,7 @@
     },
     {
       "name": "prep-hamster",
-      "pushedAt": "2026-12-13T12:23:04Z",
+      "pushedAt": "2026-12-20T12:22:41Z",
       "packageJsonCount": 9,
       "lockfiles": [
         "bun.lock"
@@ -1201,7 +1201,7 @@
     },
     {
       "name": "profile.takashiaihara.site",
-      "pushedAt": "2026-12-20T10:35:34Z",
+      "pushedAt": "2026-12-20T10:35:58Z",
       "packageJsonCount": 1,
       "lockfiles": [
         "pnpm-lock.yaml"
@@ -1234,7 +1234,7 @@
     },
     {
       "name": "secure-cookie-viewer",
-      "pushedAt": "2026-12-14T07:40:15Z",
+      "pushedAt": "2026-12-21T07:40:48Z",
       "packageJsonCount": 1,
       "lockfiles": [
         "bun.lock"
@@ -1301,7 +1301,7 @@
     },
     {
       "name": "takashi-aihara.info.gatsby",
-      "pushedAt": "2026-12-11T21:39:25Z",
+      "pushedAt": "2026-12-21T11:14:07Z",
       "packageJsonCount": 1,
       "lockfiles": [
         "package-lock.json",
