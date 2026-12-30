@@ -24,6 +24,16 @@ This policy covers the personal OAuth apps I (Takashi Aihara) build for my own u
 - The apps do not collect, sell or share data with third parties.
 - The apps use no analytics or tracking.
 
+## Google API Services User Data Policy
+
+- The use and transfer of information received from Google APIs by tverrec-oi1 adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+
+## Revoking access and deleting data
+
+- I can revoke the app's access at any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+- The files the app uploaded are ordinary files in my own Google Drive, and I delete them there.
+- The app stores no copy of my data on any third-party service.
+
 ## Contact
 
 Questions about this policy: [github.com/TakashiAihara](https://github.com/TakashiAihara)
