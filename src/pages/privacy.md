@@ -23,6 +23,7 @@ This policy covers the personal OAuth apps I (Takashi Aihara) build for my own u
 
 - The apps do not collect, sell or share data with third parties.
 - The apps use no analytics or tracking.
+- This website (profile.takashiaihara.site), including this page, uses Google Analytics to measure page views. That is separate from the apps and involves none of the data described above.
 
 ## Google API Services User Data Policy
 
